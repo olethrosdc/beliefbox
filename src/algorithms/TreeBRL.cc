@@ -345,17 +345,17 @@ real TreeBRL::BeliefState::LTSValue()
 {
     real discount = tree.gamma;
 	int n_samples = tree.policy_samples;
-	const DiscreteMDP* model = belief->getMeanMDP();
-	ValueIteration VI(model, discount);
+	const DiscreteMDP* mean_model = belief->getMeanMDP();
+	ValueIteration VI(mean_model, discount);
 	VI.ComputeStateValuesStandard(1e-3);
 	FixedDiscretePolicy* policy = VI.getPolicy();
 	real V_next = 0;
 	for (int i=0; i<n_samples; ++i) {
-		DiscreteMDP* model = belief->generate();
-		PolicyEvaluation PI(policy, model, tree.gamma);
+		DiscreteMDP* sampled_model = belief->generate();
+		PolicyEvaluation PI(policy, sampled_model, tree.gamma);
 		PI.ComputeStateValues(1e-3);
 		V_next += PI.getValue(state);
-		delete model;
+		delete sampled_model;
 	}
 	real V = V_next / (real) n_samples;
 
