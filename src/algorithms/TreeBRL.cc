@@ -1,5 +1,5 @@
 // -*- Mode: c++ -*-
-// copyright (c) 2017 by Christos Dimitrakakis <christos.dimitrakakis@gmail.com>
+// copyright (c) 2026 by Christos Dimitrakakis <christos.dimitrakakis@gmail.com>
 /***************************************************************************
  *                                                                         *
  *   This program is free software; you can redistribute it and/or modify  *
@@ -214,14 +214,16 @@ void TreeBRL::BeliefState::SparseExpandAllActions()
     for (int k=0; k<tree.state_samples; ++k) {
         for (int a=0; a<tree.n_actions; ++a) {
             int next_state = belief->GenerateTransition(state, a);
-            real reward;
-			if (tree.reward_samples == 1) {
+			for (int r=0; r<tree.reward_samples; ++r) {
+			  real reward;
+			  if (tree.reward_samples == 1) {
 				reward = belief->getExpectedReward(state, a);
-			} else {
+			  } else {
 				reward = belief->GenerateReward(state, a);
+			  }
+			  // Generate the new belief state and put it in the tree
+			  children.push_back(new BeliefState(tree, belief, state, a, next_state, reward, p, this));
 			}
-            // Generate the new belief state and put it in the tree
-            children.push_back(new BeliefState(tree, belief, state, a, next_state, reward, p, this));
         }
     }
 
