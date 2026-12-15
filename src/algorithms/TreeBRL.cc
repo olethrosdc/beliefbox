@@ -41,7 +41,7 @@ TreeBRL::TreeBRL(int n_states_,
 	const char* leaf_value_name[] = {"None", "V_Min", "V_Max", "V_mean", "V_U", "V_L"};
     logmsg("Starting Tree-Bayes-RL with %d states, %d actions, %d horizon, %d state samples, %d policy samples, %d reward samples, %s bounds\n", n_states, n_actions, horizon, state_samples, policy_samples, reward_samples, leaf_value_name[leaf_node]);
 
-    current_state = -1;
+	Reset();
 
 }
 
