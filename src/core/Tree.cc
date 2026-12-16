@@ -16,3 +16,7 @@ VoidTree::VoidTree(void* node)
     root = new VoidTreeNode(node);
 }
 
+VoidTre::~VoidTree()
+{
+	delete root;
+}
