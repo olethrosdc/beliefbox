@@ -40,6 +40,10 @@ protected:
 	real scale;
 	bool update_samples;		///< Take new random training samples 
 public:
+	~FittedValueIteration()
+	{
+		delete RBFs;
+	}
 	FittedValueIteration(const real& gamma_,
 						 const int& N_,
 						 const int& M_,

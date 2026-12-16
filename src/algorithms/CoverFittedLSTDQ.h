@@ -44,6 +44,10 @@ protected:
 	bool update_samples;		///< Take new random training samples 
 	Rollout<Vector, int, AbstractPolicy<Vector, int> >* rollout;
 public:
+	~CoverFittedLSTDQ()
+	{
+		delete RBFs;
+	}
 	CoverFittedLSTDQ(const real& gamma_, const int& N_, const int& M_, Environment<S,A>* environment_, std::vector<CoverTree*> cover_, const int& grids_  = 0, real scale_ = 1.0, bool update_samples_ = false):
 	gamma(gamma_),
 	N(N_),

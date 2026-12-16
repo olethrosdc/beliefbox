@@ -46,6 +46,10 @@ protected:
 	Rollout<Vector, int, AbstractPolicy<Vector, int> >* rollout;
 	std::vector<Vector> states;	///< set of representative states
 public:
+	~FittedQValueIteration()
+	{
+		delete RBFs;
+	}
 	FittedQValueIteration(const real& gamma_,
 						  const int& N_,
 						  const int& M_,

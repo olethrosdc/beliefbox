@@ -44,6 +44,10 @@ protected:
 	int tilings;				///< Number of tilings
 	bool update_samples;		///< Take new random training samples 
 public:
+	~CoverFittedLSTD()
+	{
+		delete RBFs;
+	}
 	CoverFittedLSTD(const real& gamma_, const int& N_, Environment<S,A>* environment_, std::vector<CoverTree*> cover_, const int& grids_  = 0, real scale_ = 1.0, const int& tilings_ = 0, bool update_samples_ = false):
 	gamma(gamma_),
 	N(N_),

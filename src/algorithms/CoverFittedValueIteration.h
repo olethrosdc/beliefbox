@@ -39,6 +39,10 @@ protected:
 	real scale;
 	bool update_samples;		///< Take new random training samples 
 public:
+	~CoverFittedValueIteration()
+	{
+		delete RBFs;
+	}
 	CoverFittedValueIteration(const real& gamma_, const int& N_, const int& M_, const int& grids_, Environment<S,A>* environment_, std::vector<CoverTree*> cover_, RBFBasisSet* RBFs_, real scale_ = 1.0, bool update_samples_ = false):
 	gamma(gamma_),
 	N(N_),
