@@ -67,7 +67,7 @@ ValueIteration::~ValueIteration()
 void ValueIteration::ComputeStateValuesStandard(real threshold, int max_iter)
 {
     int n_iter = 0;
-	V.Clear();
+	//V.Clear(); - no need to clear the value function.
     do {
         Delta = 0.0;
         pV = V;
