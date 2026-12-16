@@ -193,6 +193,7 @@ void ValueIteration::ComputeStateValuesElimination(real threshold, int max_iter)
                     real R = mdp->getExpectedReward(s, a) - baseline;
                     Q_sa += P * (R + gamma * pV(s2));
                 }
+				Q(s,a) = Q_sa
 				if (Q_sa > max_V)
 					max_V = Q_sa;
             }
@@ -206,10 +207,10 @@ void ValueIteration::ComputeStateValuesElimination(real threshold, int max_iter)
             for (int a=0; a<n_actions; a++) {
                 if (dQ(s,a) < 0) continue;
                 dQ(s,a) = scale  + Q(s,a) - V(s);
-				Q(s,a) = -INF; // setting elimnated action values to -infinity.
-                //if (dQ(s,a) < 0) {
+				if (dQ(s,a) < 0) {
+					Q(s,a) = -INF; // setting elimnated action values to -infinity.
                 //printf ("State %d: eliminated action %d\n", s, a);
-                //}
+                }
             }
         }
         if (max_iter > 0) {
