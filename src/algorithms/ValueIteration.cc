@@ -168,7 +168,8 @@ void ValueIteration::PartialUpdateOnPolicy(real step_size)
     \f]
     then action \f$a\f$ is sub-optimal for state \f$s\f$.
 
-	Note that this method resets all Q values to -INF, they cannot be used.
+	Note that this method resets all eliminated Q values to -INF, they cannot be used.
+	To obtain correct Q values, call ComputeStateValuesStandard(0, 1).
 	
 */
 void ValueIteration::ComputeStateValuesElimination(real threshold, int max_iter)
