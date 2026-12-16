@@ -269,7 +269,7 @@ void ValueIteration::ComputeStateActionValues(real threshold, int max_iter)
     ComputeStateValuesElimination(threshold, max_iter);
 }
 
-/// Create the greedy policy with respect to the calculated value function.
+/// Create a new greedy policy with respect to the calculated value function.
 FixedDiscretePolicy* ValueIteration::getPolicy()
 {
 #if 0

@@ -358,7 +358,7 @@ real TreeBRL::BeliefState::LTSValue()
 		delete sampled_model;
 	}
 	real V = V_next / (real) n_samples;
-
+	delete policy;
     return V;
 }
         

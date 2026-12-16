@@ -265,5 +265,6 @@ real DSS::LTSValue(const MDPModel* leaf_belief, int state) const
         pe.ComputeStateValues(vi_threshold);
         v_sum += pe.getValue(state);
     }
+	delete policy;
     return v_sum / (real) leaf_samples;
 }
