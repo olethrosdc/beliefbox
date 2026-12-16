@@ -74,6 +74,7 @@ public:
     }
 
     virtual FixedDiscretePolicy samplePolicy(Matrix& R, real beta);
+    /// Returns newly allocated policies; the caller must delete each one.
     virtual std::vector<FixedDiscretePolicy*> getPolicies();
     /// Set accuracy
     void setAccuracy(real epsilon_)

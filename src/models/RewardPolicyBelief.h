@@ -56,6 +56,7 @@ public:
 
 	virtual ~RewardPolicyBelief();
 	
+	/// Returns a newly allocated policy; the caller must delete it.
 	virtual FixedDiscretePolicy* CalculatePosterior(Demonstrations<int, int>& D);
 	
 	/// Set number of samples
