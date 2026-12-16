@@ -167,6 +167,9 @@ void ValueIteration::PartialUpdateOnPolicy(real step_size)
     V'(s) - Q(s,a)
     \f]
     then action \f$a\f$ is sub-optimal for state \f$s\f$.
+
+	Note that this method resets all Q values to -INF, they cannot be used.
+	
 */
 void ValueIteration::ComputeStateValuesElimination(real threshold, int max_iter)
 {
@@ -177,6 +180,7 @@ void ValueIteration::ComputeStateValuesElimination(real threshold, int max_iter)
         pV = V;
         pQ = Q;
         for (int s=0; s<n_states; s++) {
+			real max_V = -INF;
             for (int a=0; a<n_actions; a++) {
                 if (dQ(s,a) < 0) continue;
                 real Q_sa = 0.0;
@@ -189,9 +193,10 @@ void ValueIteration::ComputeStateValuesElimination(real threshold, int max_iter)
                     real R = mdp->getExpectedReward(s, a) - baseline;
                     Q_sa += P * (R + gamma * pV(s2));
                 }
-                Q(s, a) = Q_sa;
+				if (Q_sa > max_V)
+					max_V = Q_sa;
             }
-            V(s) = Max(Q.getRow(s));
+            V(s) = max_V; //Max(Q.getRow(s)); maximising over Q includes dropped actions!
             dV(s) = V(s) - pV(s);
             Delta += fabs(dV(s));
         }
@@ -201,6 +206,7 @@ void ValueIteration::ComputeStateValuesElimination(real threshold, int max_iter)
             for (int a=0; a<n_actions; a++) {
                 if (dQ(s,a) < 0) continue;
                 dQ(s,a) = scale  + Q(s,a) - V(s);
+				Q(s,a) = -INF; // setting elimnated action values to -infinity.
                 //if (dQ(s,a) < 0) {
                 //printf ("State %d: eliminated action %d\n", s, a);
                 //}
