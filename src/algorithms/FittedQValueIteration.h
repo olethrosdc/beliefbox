@@ -234,6 +234,9 @@ public:
 		
 //		(PHI*Transpose(PHI)).print(stdout);
 		pseudo_inv = (PHI*Transpose(PHI) + lambda*Matrix::Unity(dim,dim)).Inverse_LU()*PHI;
+
+		delete rollout;
+		delete policy;
 	}
 	void Reset() {
 		sampleSelection();
