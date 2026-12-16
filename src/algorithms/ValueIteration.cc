@@ -193,7 +193,7 @@ void ValueIteration::ComputeStateValuesElimination(real threshold, int max_iter)
                     real R = mdp->getExpectedReward(s, a) - baseline;
                     Q_sa += P * (R + gamma * pV(s2));
                 }
-				Q(s,a) = Q_sa
+				Q(s,a) = Q_sa;
 				if (Q_sa > max_V)
 					max_V = Q_sa;
             }
