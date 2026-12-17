@@ -54,6 +54,7 @@ protected:
     int size; ///< size of tree
     Vector Qs; ///< caching the value of the actions for the current state
 	LeafNodeValue leaf_node_expansion; ///< how to expand the leaf node
+	ValueIteration VI;///< base value iteration
 public:
     class BeliefState
     {

@@ -36,7 +36,8 @@ TreeBRL::TreeBRL(int n_states_,
       T(0),
       size(0),
       Qs(n_actions),
-	  leaf_node_expansion(leaf_node)
+	  leaf_node_expansion(leaf_node),
+	  VI(belief->getMeanMDP(), gamma)
 {
 	const char* leaf_value_name[] = {"None", "V_Min", "V_Max", "V_mean", "V_U", "V_L"};
     logmsg("Starting Tree-Bayes-RL with %d states, %d actions, %d horizon, %d state samples, %d policy samples, %d reward samples, %s bounds\n", n_states, n_actions, horizon, state_samples, policy_samples, reward_samples, leaf_value_name[leaf_node]);
@@ -331,9 +332,10 @@ real TreeBRL::BeliefState::UTSValue()
 	real V = 0;
 	for (int i=0; i<n_samples; ++i) {
 		DiscreteMDP* model = belief->generate();
-		ValueIteration VI(model, tree.gamma);
-		VI.ComputeStateValuesStandard(1e-3);
-		V += VI.getValue(state);
+		//ValueIteration VI(model, tree.gamma);
+		tree.VI.setMDP(model);
+		tree.VI.ComputeStateValuesStandard(1e-3);
+		V += tree.VI.getValue(state);
 		delete model;
 	}
 	V /=  (real) n_samples;
@@ -346,9 +348,10 @@ real TreeBRL::BeliefState::LTSValue()
     real discount = tree.gamma;
 	int n_samples = tree.policy_samples;
 	const DiscreteMDP* mean_model = belief->getMeanMDP();
-	ValueIteration VI(mean_model, discount);
-	VI.ComputeStateValuesStandard(1e-3);
-	FixedDiscretePolicy* policy = VI.getPolicy();
+	//ValueIteration VI(mean_model, discount);
+	tree.VI.setMDP(mean_model);
+	tree.VI.ComputeStateValuesStandard(1e-3);
+	FixedDiscretePolicy* policy = tree.VI.getPolicy();
 	real V_next = 0;
 	for (int i=0; i<n_samples; ++i) {
 		DiscreteMDP* sampled_model = belief->generate();
@@ -362,15 +365,20 @@ real TreeBRL::BeliefState::LTSValue()
     return V;
 }
         
-/// Return the values using the mean MDP
-/// Bug? This seems not to wrk.
+/// Return the values of the mean MDP.
+///
+/// This is the value function of the expected MDP.  Consequently, its
+/// value may be above or below that of that of any policy with
+/// respect to the actual belief. This is because the expected MDP is
+/// mixing transitions.
 real TreeBRL::BeliefState::MeanMDPValue()
 {
     real discount = tree.gamma;
 	const DiscreteMDP* model = belief->getMeanMDP();
-	ValueIteration VI(model, discount);
-	VI.ComputeStateValuesStandard(1e-3);
-	return VI.getValue(state);
+	//ValueIteration VI(model, discount);
+	tree.VI.setMDP(model);
+	tree.VI.ComputeStateValuesStandard(1e-3);
+	return tree.VI.getValue(state);
 }
         
 
